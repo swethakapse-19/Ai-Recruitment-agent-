@@ -1,5 +1,6 @@
 
 import json
+import logging
 import os
 import re
 from pathlib import Path
@@ -7,6 +8,9 @@ from pathlib import Path
 from google import genai
 from google.genai import types
 from pypdf import PdfReader
+
+
+logger = logging.getLogger(__name__)
 
 
 def extract_resume_text(file_path: Path) -> str:
@@ -36,6 +40,8 @@ def extract_resume_text(file_path: Path) -> str:
         raise
 
     except Exception as exc:
+        logger.exception("Resume PDF extraction failed.")
+
         raise ValueError(
             "Unable to read the uploaded PDF."
         ) from exc
@@ -45,6 +51,7 @@ def analyze_resume_with_ai(resume_text: str) -> dict:
     """Analyze resume text using the configured Gemini model."""
 
     api_key = os.getenv("GEMINI_API_KEY")
+
     model_name = os.getenv(
         "GEMINI_MODEL",
         "gemini-2.5-flash"
@@ -57,8 +64,6 @@ def analyze_resume_with_ai(resume_text: str) -> dict:
 
     if not resume_text or not resume_text.strip():
         raise ValueError("Resume text is empty.")
-
-    client = genai.Client(api_key=api_key)
 
     resume_text = resume_text[:25000]
 
@@ -121,6 +126,8 @@ RESUME TEXT:
 """
 
     try:
+        client = genai.Client(api_key=api_key)
+
         response = client.models.generate_content(
             model=model_name,
             contents=prompt,
@@ -152,6 +159,11 @@ RESUME TEXT:
         )
 
         result = json.loads(response_text)
+
+        if not isinstance(result, dict):
+            raise ValueError(
+                "Gemini returned an invalid JSON object."
+            )
 
         required_keys = [
             "summary",
@@ -187,8 +199,14 @@ RESUME TEXT:
         raise
 
     except Exception as exc:
+        logger.exception(
+            "Gemini resume analysis failed. Model: %s",
+            model_name
+        )
+
         raise RuntimeError(
-            "AI resume analysis failed. Please try again."
+            "AI resume analysis failed. "
+            "Please check backend logs."
         ) from exc
 
 
