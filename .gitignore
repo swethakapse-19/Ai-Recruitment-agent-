@@ -1,24 +1,35 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/credentials/
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/*.pem
+**/*.key
 
-node_modules
-dist
-dist-ssr
-*.local
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Python virtual environments
+backend/venv/
+backend/.venv/
+venv/
+
+# Uploaded candidate resumes
+backend/uploads/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Editor and operating system files
+.vscode/
+.idea/
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db

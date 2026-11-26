@@ -1,156 +1,160 @@
-<div align="center">
-  <img src="https://raw.githubusercontent.com/swethakapse-19/Ai-Recruitment-agent-/main/public/banner.png" alt="TalentIQ AI Recruitment" width="100%" />
-</div>
+# AI Recruitment Agent
 
-<h1 align="center">🧠 TalentIQ — AI Recruitment Agent</h1>
+An AI-powered recruitment platform that connects candidates and recruiters through job discovery, resume analysis, job matching, application management, and AI-assisted candidate screening.
 
-<p align="center">
-  An autonomous, beautifully crafted AI-powered pipeline engine designed to streamline massive recruitment drives. Built with a specialized 5-agent architecture to handle parsing, matching, interviewing, and analytics.
-</p>
+## Features
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-18-blue" alt="React 18" />
-  <img src="https://img.shields.io/badge/Tailwind-CSS-38B2AC" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Vite-⚡-646CFF" alt="Vite" />
-  <img src="https://img.shields.io/badge/Status-Production_Ready-success" alt="Status" />
-</p>
+### Candidate
+- Register and log in using Firebase Authentication.
+- Create and update candidate profiles.
+- Upload resumes and analyze them using AI.
+- Discover published job opportunities.
+- View AI-based job matching results.
+- Apply for jobs and track application statuses.
 
----
+### Recruiter
+- Manage company profiles.
+- Create and publish job openings.
+- View and manage candidate applications.
+- Run AI-assisted candidate screening.
+- Update application statuses.
 
-## 🚀 Overview
+### AI Capabilities
+- Resume analysis.
+- Job-to-candidate matching.
+- Candidate screening against job requirements.
+- AI-assisted job description generation.
 
-TalentIQ is a complete, enterprise-grade web application built to automate and enhance the recruitment process. The system autonomously filters candidates, parses resumes using NLP heuristics, computes semantic similarities against job descriptions, and generates dynamic interview questions. 
+## Technology Stack
 
-The entire platform is presented through a premium, glassmorphism-styled UI with dark mode aesthetics, dynamic charts, and an embedded AI Chat Assistant.
+**Frontend:** React, TypeScript, Vite, React Router, Axios, Firebase.
 
-## 🧩 The Multi-Agent System
+**Backend:** Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL.
 
-This platform relies on a sophisticated Multi-Agent AI Architecture to divide and conquer recruitment tasks:
+**AI:** Google Gemini API.
 
-1. **📄 ResumeAgent**: Extracts skills, parses context, calculates ATS compatibility, and scores resumes.
-2. **🎯 MatchingAgent**: Computes semantic similarity between candidate skills and Job Descriptions, detecting skill gaps and overqualification.
-3. **💬 InterviewAgent**: Generates tailored technical, behavioral, and coding questions based on the candidate's exact profile and evaluates their answers.
-4. **💡 FeedbackAgent**: Explains scoring decisions (Explainable AI), flags biased language in JDs, and recommends upskilling courses.
-5. **🤖 ChatAssistant**: A floating, context-aware chatbot that helps recruiters query pipeline metrics and candidate details.
+**Authentication:** Firebase Authentication and Firebase Admin SDK.
 
-## 🏢 7 Core Modules & Features
+## Project Structure
 
-### 1. Candidate Analysis Engine
-- **Resume Parsing:** Extracts Name, Skills, Experience, and Education from documents.
-- **Skill Extraction & Categorization:** Automatically groups skills into Tech, Soft, and Tools.
-- **Scoring System:** Calculates Resume Score, ATS Score, and Keyword Density.
-- **AI Summary:** Auto-generates a human-readable professional summary.
-
-### 2. Job Matching Engine
-- **JD Parsing:** Extracts required skills, domain, and seniority from raw text.
-- **Semantic Similarity:** Computes a Match Score (%) based on weighted requirements.
-- **Fit Classification:** Automatically badges candidates as High, Medium, or Low fit.
-- **Missing Skills Detection:** Flags critical gaps between candidate and role.
-
-### 3. Interview Intelligence
-- **Dynamic Question Generator:** Role-specific questions adapting to candidate experience.
-- **Difficulty Scaling:** Mixes Easy, Medium, and Hard questions (Behavioral + Technical + Coding).
-- **Automated Answer Evaluation:** Scores candidate responses and provides immediate feedback.
-- **Performance Summary:** Recommends next steps based on average interview score.
-
-### 4. Recruiter Dashboard
-- **Pipeline Overview:** Real-time metrics on candidates, hires, and match averages.
-- **Hiring Funnel:** Visual representation of candidate progress.
-- **Top Candidates Board:** Auto-sorted list of the highest-matching profiles.
-
-### 5. Candidate Management
-- **Advanced Filtering & Sorting:** Filter by domain, fit level, status, or search globally.
-- **Bulk Actions:** Shortlist or reject multiple candidates at once.
-- **Tagging & Notes:** Add private recruiter notes and custom tags.
-- **Export:** Download candidate pipelines to CSV.
-
-### 6. Analytics & Insights
-- **Monthly Trend Charts:** Application vs Interview vs Hire trajectories.
-- **Score Distributions:** Histogram of candidate match scores.
-- **Skill Demand Tracker:** Real-time heat on requested vs available skills.
-
-### 7. System & Admin
-- **Role-based Authentication:** Admin and Recruiter views.
-- **State Persistence:** Local storage implementation allowing offline capabilities.
-- **Pristine UI Design:** Glassmorphic cards, customized scrollbars, and fluid animations.
-
----
-
-## ⚙️ Tech Stack (Top-Company Level)
-
-| Layer | Technology |
-|---|---|
-| **Frontend Framework** | React 18 + Vite |
-| **Routing** | React Router DOM v6 |
-| **Styling** | Tailwind CSS (v3) |
-| **Data Visualization** | Recharts |
-| **Icons** | Lucide React |
-| **Architecture** | Component-Based Multi-Agent System |
-| **Deployment** | Ready for Vercel / Netlify / GitHub Pages |
-
----
-
-## 💻 System Design 
-
-```mermaid
-graph TD
-    UI[Frontend / React Pages] --> AC[App Context & State]
-    AC --> MA[Matching Agent]
-    AC --> RA[Resume Agent]
-    AC --> IA[Interview Agent]
-    AC --> FA[Feedback Agent]
-    
-    RA --> SD[Skills Database]
-    MA --> SD
-    MA --> JR[Job Roles DB]
-    
-    UI --> CA[Chat Assistant Context]
+```text
+AI-Recruitment-Agent/
+├── backend/
+│   ├── app/
+│   ├── alembic/
+│   ├── credentials/       # Local only; never commit credentials
+│   ├── uploads/           # Local uploaded files
+│   ├── .env               # Local environment variables
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── .gitignore
+└── README.md
 ```
 
----
+## Prerequisites
 
-## 🚀 How To Run Locally
+- Python 3.11 or a compatible version supported by the dependencies.
+- Node.js and npm.
+- PostgreSQL.
+- Firebase project credentials.
+- Google Gemini API key for AI features.
 
-The application is completely self-contained and runs on a simulated AI backend for immediate testing without API key requirements.
+## Backend Setup
 
-### Prerequisites
-- Node.js (v18+)
-- npm
+Open a terminal in the project root:
 
-### Installation
+```bash
+cd backend
+python -m venv venv
+source venv/Scripts/activate
+pip install -r requirements.txt
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/swethakapse-19/Ai-Recruitment-agent-.git
-   cd Ai-Recruitment-agent-
-   ```
+Create a file named `.env` inside `backend/` and configure:
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+```env
+DATABASE_URL=postgresql+psycopg://username:password@localhost:5432/ai_recruitment
 
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
+GEMINI_API_KEY=your_gemini_api_key
 
-4. **Access the application:**
-   Open `http://localhost:5173` in your browser.
-   - **Demo Login:** `admin@talentiq.ai`
-   - **Demo Password:** `admin123`
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM_EMAIL=
+```
 
----
+Replace the database details and API key with your own values.
 
-## 🎨 UI Structure Map
+Place your Firebase Admin SDK service-account JSON file at:
 
-- `/` **Landing Page**: Product intro & Authentication
-- `/dashboard`: Live KPIs, Funnel, Top Candidates
-- `/upload`: Resume upload + AI pipeline execution
-- `/candidates`: Full candidate repository & filters
-- `/candidate/:id`: Deep-dive profile, Interview Room, Explainable AI
-- `/analytics`: Company-wide metrics & charts
+```text
+backend/credentials/firebase-service-account.json
+```
 
----
+Do not commit this file or share its contents.
 
-*Designed & Developed by Swetha Kapse.*
+Create the PostgreSQL database before running migrations.
+
+Run database migrations:
+
+```bash
+alembic upgrade head
+```
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend API:
+
+```text
+http://127.0.0.1:8000
+```
+
+Interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Frontend Setup
+
+Open another terminal from the project root:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+Build the frontend:
+
+```bash
+npm run build
+```
+
+## Security
+
+- Never commit `.env` files.
+- Never commit Firebase service-account credentials.
+- Never commit uploaded resumes or other private candidate data.
+- Keep API keys and SMTP passwords private.
+- Use your own Firebase, PostgreSQL, and Gemini configurations.
+
+## License
+
+This project is available for educational and demonstration purposes.
