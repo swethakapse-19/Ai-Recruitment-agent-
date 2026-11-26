@@ -7,7 +7,7 @@ import {
 
 // Firebase configuration
 const firebaseConfig = {
-  apiKey: "***REMOVED***",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: "ai-recruitment-agent-ffe5f.firebaseapp.com",
   projectId: "ai-recruitment-agent-ffe5f",
   storageBucket: "ai-recruitment-agent-ffe5f.firebasestorage.app",
