@@ -123,8 +123,13 @@ export interface ResumeAnalysisResponse {
   projects: ResumeProjectAnalysis[];
 }
 
+// Configure the backend API URL.
 const API = axios.create({
-  baseURL: "http://127.0.0.1:8000",
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.PROD
+      ? "https://ai-recruitment-agent-api.onrender.com"
+      : "http://127.0.0.1:8000"),
   headers: {
     "Content-Type": "application/json",
   },
