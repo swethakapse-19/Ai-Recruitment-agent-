@@ -1,5 +1,6 @@
 
 import logging
+import os
 
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,21 +38,37 @@ app.include_router(matching_router)
 app.include_router(companies_router)
 
 
-# Configure frontend connection
+# Configure allowed frontend origins
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "http://localhost:5175",
+    "http://127.0.0.1:5175",
+    "https://frontend-igb7arka4-swethakapse-19s-projects.vercel.app",
+    "https://frontend-opal-three-24.vercel.app",
+]
+
+# Add any additional trusted frontend origins through Render environment variables.
+# Separate multiple URLs with commas.
+extra_origins = os.getenv("FRONTEND_URLS", "")
+
+if extra_origins:
+    allowed_origins.extend(
+        origin.strip().rstrip("/")
+        for origin in extra_origins.split(",")
+        if origin.strip()
+    )
+
+
+# Configure CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-        "http://localhost:5175",
-        "http://127.0.0.1:5175",
-        "https://frontend-igb7arka4-swethakapse-19s-projects.vercel.app",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
 
 
