@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import re
+import time
 from pathlib import Path
 
 from google import genai
@@ -11,6 +12,12 @@ from pypdf import PdfReader
 
 
 logger = logging.getLogger(__name__)
+
+# Temporary Gemini errors that are safe to retry.
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+
+# Maximum number of Gemini API attempts.
+MAX_RETRIES = 3
 
 
 def extract_resume_text(file_path: Path) -> str:
@@ -45,6 +52,50 @@ def extract_resume_text(file_path: Path) -> str:
         raise ValueError(
             "Unable to read the uploaded PDF."
         ) from exc
+
+
+def generate_content_with_retry(client, model_name, prompt):
+    """Retry Gemini requests when temporary service errors occur."""
+
+    for attempt in range(1, MAX_RETRIES + 1):
+
+        try:
+            return client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.2
+                )
+            )
+
+        except Exception as exc:
+
+            status_code = (
+                getattr(exc, "code", None)
+                or getattr(exc, "status_code", None)
+            )
+
+            if (
+                status_code not in RETRYABLE_STATUS_CODES
+                or attempt == MAX_RETRIES
+            ):
+                raise
+
+            delay = 2 ** attempt
+
+            logger.warning(
+                "Gemini temporary error %s. "
+                "Retrying attempt %s/%s in %s seconds.",
+                status_code,
+                attempt + 1,
+                MAX_RETRIES,
+                delay
+            )
+
+            time.sleep(delay)
+
+    raise RuntimeError("Gemini request failed after all retry attempts.")
 
 
 def analyze_resume_with_ai(resume_text: str) -> dict:
@@ -128,13 +179,10 @@ RESUME TEXT:
     try:
         client = genai.Client(api_key=api_key)
 
-        response = client.models.generate_content(
-            model=model_name,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                temperature=0.2
-            )
+        response = generate_content_with_retry(
+            client,
+            model_name,
+            prompt
         )
 
         response_text = response.text
